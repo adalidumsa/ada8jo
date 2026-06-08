@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página 3 - Formulario JS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg-body: #050a14;
+            --bg-panel: rgba(10, 20, 40, 0.7);
+            --cyan: #00ffff;
+            --magenta: #bd00ff;
+            --text-main: #ffffff;
+            --text-glow: rgba(255, 255, 255, 0.8);
+            --radius: 10px;
+            --glow-cyan: 0 0 15px rgba(0, 255, 255, 0.6);
+            --glow-magenta: 0 0 15px rgba(189, 0, 255, 0.6);
+            --shadow-3d: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Orbitron', sans-serif;
+        }
+        body{
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .app-container{
+            background-color: var(--bg-panel);
+            border: 2px solid var(--magenta);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-3d);
+            width: 100%;
+            max-width: 1000px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        header{
+            padding: 25px;
+            text-align: center;
+            border-bottom: 2px solid rgba(189, 0, 255, 0.3);
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        header h1{
+            font-size: 1.8rem;
+            color: var(--cyan);
+            text-transform: uppercase;
+            text-shadow: var(--glow-cyan);
+        }
+        .main-layout{
+            display: flex;
+            flex: 1;
+        }
+        nav{
+            width: 250px;
+            padding: 30px;
+            border-right: 2px solid rgba(189, 0, 255, 0.3);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        nav h2{
+            font-size: 1rem;
+            color: var(--text-glow);
+            margin-bottom: 25px;
+            border-left: 3px solid var(--magenta);
+            padding-left: 10px;
+        }
+        .menu-lista{
+            list-style: none;
+        }
+        .menu-lista li{
+            margin-bottom: 12px;
+        }
+        .menu-lista a {
+            display: block;
+            padding: 12px 15px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(0, 0, 0, 0));
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 5px;
+            transition: all 0.3s ease-out;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        .menu-lista a:hover, .menu-lista .active{
+            border-color: var(--cyan);
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.4), var(--glow-cyan);
+            color: #000;
+            background: var(--cyan);
+            transform: translateY(-2px);
+        }
+        main{
+            flex: 1;
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .form-titulo{
+            color: var(--magenta);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(189, 0, 255, 0.3);
+            padding-bottom: 5px;
+            text-shadow: 0 0 10px rgba(189, 0, 255, 0.4);
+        }
+        .cyber-form{
+            background: rgba(5, 10, 20, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+        }
+        .input-group{
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .input-group label{
+            font-size: 0.75rem;
+            color: var(--cyan);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .input-group input{
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(189, 0, 255, 0.4);
+            padding: 10px 15px;
+            color: #fff;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .input-group input:focus{
+            border-color: var(--cyan);
+            box-shadow: var(--glow-cyan);
+            background: rgba(0, 255, 255, 0.05);
+        }
+        .action-row{
+            display: flex;
+            justify-content: flex-end; 
+            margin-top: 10px;
+        }
+        .btn-submit{
+            background: none;
+            border: 2px solid var(--magenta);
+            color: var(--text-main);
+            padding: 12px 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            box-shadow: var(--glow-magenta);
+            transition: all 0.3s ease;
+        }
+        .btn-submit:hover{
+            background: var(--magenta);
+            color: #000;
+            box-shadow: 0 0 25px var(--magenta);
+            transform: scale(1.02);
+        }
+        .console-status{
+            margin-top: 20px;
+            padding: 12px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            display: none; 
+            text-transform: uppercase;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        footer{
+            padding: 18px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-top: 2px solid rgba(189, 0, 255, 0.3);
+            font-size: 0.9rem;
+            color: var(--text-glow);
+        }
+        footer strong{
+            color: var(--magenta);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Página de Adalid</h1>
+        </header>
+        <div class="main-layout">
+            <nav>
+                <h2>MENU</h2>
+                <ul class="menu-lista">
+                    <li><a href="../index.html">Pág Principal</a></li>
+                    <li><a href="pag1.html">Página 1</a></li>
+                    <li><a href="pag2.html">Página 2</a></li>
+                    <li><a href="pag3.html" class="active">Página 3</a></li>
+                    <li><a href="pag4.html">Página 4</a></li>
+                    <li><a href="pag5.html">Página 5</a></li>
+                </ul>
+            </nav>
+            <main>
+                <h3 class="form-titulo">FORMULARIO</h3>
+                <form class="cyber-form" id="registroForm" onsubmit="validarFormulario(event)">
+                    <div class="input-group">
+                        <label for="txtNombre">Nombre(s):</label>
+                        <input type="text" id="txtNombre" placeholder="Ej. Adalid">
+                    </div>
+                    <div class="input-group">
+                        <label for="txtPaterno">Apellido Paterno:</label>
+                        <input type="text" id="txtPaterno" placeholder="Ej. Quispe">
+                    </div>
+                    <div class="input-group">
+                        <label for="txtMaterno">Apellido Materno:</label>
+                        <input type="text" id="txtMaterno" placeholder="Ej. Huayhua">
+                    </div>
+                    <div class="input-group">
+                        <label for="txtDireccion">Dirección de Domicilio:</label>
+                        <input type="text" id="txtDireccion" placeholder="Ej. Av. Alfonso Ugarte Nro 100">
+                    </div>
+                    <div class="input-group">
+                        <label for="txtCI">Número de Cédula de Identidad (C.I.):</label>
+                        <input type="text" id="txtCI" placeholder="Ej. 1234567 LP">
+                    </div>
+                    <div class="action-row">
+                        <button type="submit" class="btn-submit">VERIFICAR DATOS</button>
+                    </div>
+                </form>
+                <div id="consoleBox" class="console-status"></div>
+            </main>
+        </div>
+        <footer>
+            Desarrollado por <strong>Adalid Quispe Huayhua</strong> — 2026
+        </footer>
+    </div>
+    <script>
+        function validarFormulario(event) {
+            // 1. Evita que la página se recargue y borre los datos al presionar el botón
+            event.preventDefault(); 
+
+            // 2. Captura de los valores ingresados por el usuario
+            const nombre = document.getElementById('txtNombre').value.trim();
+            const paterno = document.getElementById('txtPaterno').value.trim();
+            const materno = document.getElementById('txtMaterno').value.trim();
+            const direccion = document.getElementById('txtDireccion').value.trim();
+            const ci = document.getElementById('txtCI').value.trim();
+
+            // 3. Acceso a la caja de estado en pantalla
+            const consola = document.getElementById('consoleBox');
+
+            // 4. Verificación de campos vacíos (Lógica estricta solicitada)
+            if (nombre === "" || paterno === "" || materno === "" || direccion === "" || ci === "") {
+                
+                // Configuración de error en color carmesí/rojo brillante
+                consola.style.display = "block";
+                consola.style.color = "#ff3366";
+                consola.style.border = "1px dashed #ff3366";
+                consola.style.backgroundColor = "rgba(255, 51, 102, 0.15)";
+                consola.style.boxShadow = "0 0 15px rgba(255, 51, 102, 0.4)";
+                consola.innerHTML = "⚠️ ERROR: TODOS LOS CAMPOS ESTÁN OBLIGADOS A ESTAR LLENOS.";
+                
+            } else {
+                
+                // Configuración de éxito en color cian neón
+                consola.style.display = "block";
+                consola.style.color = "var(--cyan)";
+                consola.style.border = "1px solid var(--cyan)";
+                consola.style.backgroundColor = "rgba(0, 255, 255, 0.15)";
+                consola.style.boxShadow = "var(--glow-cyan)";
+                consola.innerHTML = "✔️ ACCESO CONCEDIDO: PROCESAMIENTO DE IDENTIDAD EXITOSO.";
+                
+                // Lanzamos adicionalmente un cuadro de alerta nativo con un saludo personalizado
+                alert("SISTEMA DE SEGURIDAD:\n¡Hola " + nombre + " " + paterno + "! Tus datos han sido validados correctamente.");
+            }
+        }
+    </script>
+
+</body>
+</html>
